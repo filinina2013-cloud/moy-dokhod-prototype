@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { EntryForm } from './EntryForm';
 import { blurActive, getTelegram, Host, PopupParams, telegramHost } from './host';
-import { IcCheck, IcLeft, IcTabChat, IcTabCompare, IcTabIncome, IcUndo } from './icons';
+import { IcCheck, IcChevronDown, IcClose, IcLeft, IcTabChat, IcTabCompare, IcTabIncome, IcUndo } from './icons';
 import {
   entriesIn,
   dayLabel, Draft, draftFromEntry, Entry, formatRub, inPeriod, newId, Period, periodFor, periodLabel,
@@ -238,12 +238,22 @@ export function App() {
     <div className={`stage${shell ? ' with-shell' : ''}`}>
       {shell ? (
         <div className="phone" aria-label="Демонстрационная оболочка Telegram">
-          <div className="phone-status" aria-hidden="true"><b>9:41</b><span className="phone-icons"><i /><i /><i /></span></div>
+          <div className="phone-status" aria-hidden="true">
+            <b>9:41</b>
+            <span className="phone-icons">
+              <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.2 3.2 0 00-4.4 0L8 11.5zM3.6 6.3a6.4 6.4 0 018.8 0l1.5-1.8a8.8 8.8 0 00-11.8 0l1.5 1.8zM.1 2.6a12 12 0 0115.8 0L14.4 4.4a9.6 9.6 0 00-12.8 0L.1 2.6z" /></svg>
+              <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4" /><rect x="2" y="2" width="19" height="8" rx="2" /><rect x="24" y="4" width="1.6" height="4" rx=".8" opacity=".4" /></svg>
+            </span>
+          </div>
           <div className="tg-header">
             {demoBack
               ? <button type="button" className="tg-pill" onClick={demoBack.fn}><IcLeft size={18} /> Назад</button>
-              : <span className="tg-pill" aria-hidden="true">✕ Закрыть</span>}
-            <span className="tg-pill" aria-hidden="true">⌄ ⋯</span>
+              : <span className="tg-pill" aria-hidden="true"><IcClose size={16} /> Закрыть</span>}
+            <span className="tg-pill tg-pill-menu" aria-hidden="true">
+              <IcChevronDown />
+              <svg width="16" height="4" viewBox="0 0 16 4" fill="currentColor"><circle cx="2" cy="2" r="1.6" /><circle cx="8" cy="2" r="1.6" /><circle cx="14" cy="2" r="1.6" /></svg>
+            </span>
           </div>
           {app}
           {demoMain && (
