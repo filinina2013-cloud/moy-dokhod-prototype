@@ -150,13 +150,6 @@ export function Overview(p: Props) {
 
       {t.count > 0 ? (
         <>
-          <section className="group" aria-labelledby="svc-title">
-            <div className="group-head">
-              <h2 id="svc-title" className="headline">По сервисам</h2>
-              <span className="footnote">за {period.type === 'week' ? 'неделю' : 'месяц'}</span>
-            </div>
-            <ServiceTable rows={services} />
-          </section>
 
           {(shownDays.length > 0 || filtering) && (
             <section className="group" aria-labelledby="list-title">
@@ -199,6 +192,14 @@ export function Overview(p: Props) {
               )}
             </section>
           )}
+
+          <section className="group" aria-labelledby="svc-title">
+            <div className="group-head">
+              <h2 id="svc-title" className="headline">По сервисам</h2>
+              <span className="footnote">за {period.type === 'week' ? 'неделю' : 'месяц'}</span>
+            </div>
+            <ServiceTable rows={services} />
+          </section>
 
         </>
       ) : (
